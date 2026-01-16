@@ -1,0 +1,1 @@
+Upload your blog thumbnails here.
