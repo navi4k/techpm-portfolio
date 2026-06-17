@@ -1,10 +1,18 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+  Database,
+  AlertCircle,
+  FileText,
+  LayoutPanelTop,
+  Loader2,
+  RefreshCw,
+} from 'lucide-react';
 import { useTheme } from '../../components/ThemeContext.tsx';
 import { getThemeStyles } from '../../constants.ts';
 import { usePortfolioData } from '../../hooks/usePortfolioData.ts';
 import { siteImages } from '../../data/siteImages.ts';
-import { Database, AlertCircle, FileText, LayoutPanelTop, Loader2, RefreshCw } from 'lucide-react';
+import AssetImage from '../../components/AssetImage.tsx';
 
 const BlogPage: React.FC = () => {
   const { theme } = useTheme();
@@ -19,23 +27,31 @@ const BlogPage: React.FC = () => {
   return (
     <div className={`min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 transition-colors duration-500 ${styles.bg}`}>
       <div className="max-w-7xl mx-auto">
-        
-        {/* Header Section */}
         <div className="mb-12 animate-fade-in-up">
           <div className="flex flex-wrap items-center gap-4 mb-4">
-             <h1 className={`text-5xl md:text-6xl font-bold ${styles.text}`}>Insights</h1>
-             {!loading && (
-               <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-dashed transition-all ${isFromDb ? 'text-emerald-400 border-emerald-500/50 bg-emerald-500/5 shadow-[0_0_15px_rgba(16,185,129,0.1)]' : 'text-amber-400 border-amber-500/50 bg-amber-500/5'}`}>
-                 {isFromDb ? (
-                   <><Database size={12} /> Connected: Hasura Cloud</>
-                 ) : (
-                    <><AlertCircle size={12} /> Offline Fallback</>
-                 )}
-               </div>
-             )}
+            <h1 className={`text-5xl md:text-6xl font-bold ${styles.text}`}>Insights</h1>
+            {!loading && (
+              <div
+                className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-dashed transition-all ${
+                  isFromDb
+                    ? 'text-emerald-400 border-emerald-500/50 bg-emerald-500/5 shadow-[0_0_15px_rgba(16,185,129,0.1)]'
+                    : 'text-amber-400 border-amber-500/50 bg-amber-500/5'
+                }`}
+              >
+                {isFromDb ? (
+                  <>
+                    <Database size={12} /> Connected: Hasura Cloud
+                  </>
+                ) : (
+                  <>
+                    <AlertCircle size={12} /> Offline Fallback
+                  </>
+                )}
+              </div>
+            )}
           </div>
           <p className={`text-lg max-w-2xl leading-relaxed ${styles.textMuted}`}>
-            Curated articles and technical showcases retrieved directly from the content delivery platform.
+            Articles, visual briefs, and practical AI playbooks retrieved directly from the content platform.
           </p>
         </div>
 
@@ -48,7 +64,7 @@ const BlogPage: React.FC = () => {
                 <p className="text-sm opacity-80">{error}</p>
               </div>
             </div>
-            <button 
+            <button
               onClick={handleRetry}
               className="flex items-center gap-2 px-6 py-2 rounded-full bg-red-500 text-white font-bold text-sm hover:bg-red-600 transition-colors"
             >
@@ -60,26 +76,28 @@ const BlogPage: React.FC = () => {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
             <Loader2 className={`w-12 h-12 animate-spin mb-4 ${styles.accent}`} />
-            <p className={`text-sm font-bold uppercase tracking-widest opacity-50 ${styles.text}`}>Accessing api.effipm.cloud...</p>
+            <p className={`text-sm font-bold uppercase tracking-widest opacity-50 ${styles.text}`}>
+              Accessing api.effipm.cloud...
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.length > 0 ? (
               posts.map((post: any) => (
-                <div 
+                <div
                   key={post.id}
                   onClick={() => navigate(post.link)}
                   className={`cursor-pointer group flex flex-col h-full rounded-3xl overflow-hidden transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl ${styles.cardBg}`}
                 >
                   <div className="h-60 overflow-hidden relative">
-                    <img 
-                      src={post.imagePlaceholder} 
-                      alt={post.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                      onError={(e) => (e.currentTarget.src = siteImages.blog)}
+                    <AssetImage
+                      src={post.imagePlaceholder}
+                      fallbackSrc={siteImages.blog}
+                      alt={post.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute top-5 left-5 z-20">
-                      <span className={`px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-md bg-white/10 text-white border border-white/20 flex items-center gap-2`}>
+                      <span className="px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest backdrop-blur-md bg-white/10 text-white border border-white/20 flex items-center gap-2">
                         {post.presentation_type === 'article' ? <FileText size={12} /> : <LayoutPanelTop size={12} />}
                         {post.presentation_type === 'article' ? 'Article' : 'Showcase'}
                       </span>
@@ -90,9 +108,7 @@ const BlogPage: React.FC = () => {
                     <h3 className={`text-2xl font-bold mb-4 leading-tight group-hover:${styles.accent} transition-colors ${styles.text}`}>
                       {post.title}
                     </h3>
-                    <p className={`text-sm mb-6 line-clamp-2 ${styles.textMuted}`}>
-                      {post.subtitle}
-                    </p>
+                    <p className={`text-sm mb-6 line-clamp-2 ${styles.textMuted}`}>{post.subtitle}</p>
                     <div className={`mt-auto pt-6 flex items-center justify-between border-t ${theme === 'dark-gradient' ? 'border-white/5' : 'border-black/5'}`}>
                       <span className={`text-[10px] uppercase tracking-widest font-bold opacity-50 ${styles.text}`}>
                         {post.sort_date ? new Date(post.sort_date).toLocaleDateString() : 'Recent'}
@@ -113,8 +129,11 @@ const BlogPage: React.FC = () => {
         )}
 
         <div className="mt-20 flex justify-center">
-          <button onClick={() => navigate('/')} className={`px-12 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-xl ${styles.buttonSecondary}`}>
-            ← Return Home
+          <button
+            onClick={() => navigate('/')}
+            className={`px-12 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-xl ${styles.buttonSecondary}`}
+          >
+            Return Home
           </button>
         </div>
       </div>

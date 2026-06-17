@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naveed Khaliq | Interactive Resume</title>
+    <style>
+      :root {
+        --bg: #f3efe6;
+        --paper: #fbf8f1;
+        --ink: #142233;
+        --muted: #536273;
+        --line: rgba(20, 34, 51, 0.12);
+        --accent: #e76f12;
+        --accent-soft: rgba(231, 111, 18, 0.12);
+        --teal: #0f766e;
+        --navy: #153a5b;
+        --shadow: 0 24px 70px rgba(21, 33, 48, 0.08);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(15, 118, 110, 0.09), transparent 24%),
+          radial-gradient(circle at top right, rgba(231, 111, 18, 0.08), transparent 22%),
+          linear-gradient(180deg, #f8f4eb 0%, #f3efe6 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(1320px, calc(100vw - 28px));
+        margin: 0 auto;
+        padding: 18px 0 48px;
+      }
+
+      .frame {
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .rail,
+      .content {
+        min-height: calc(100vh - 36px);
+      }
+
+      .rail {
+        position: sticky;
+        top: 18px;
+        align-self: start;
+        display: grid;
+        gap: 16px;
+      }
+
+      .panel,
+      .section {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        background: rgba(251, 248, 241, 0.9);
+        box-shadow: var(--shadow);
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .rail-header {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.18)),
+          linear-gradient(135deg, rgba(231, 111, 18, 0.09), rgba(15, 118, 110, 0.06));
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+      }
+
+      .kicker-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--teal));
+      }
+
+      h1 {
+        margin: 14px 0 0;
+        font-size: 2.4rem;
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+      }
+
+      .role {
+        margin-top: 10px;
+        color: var(--navy);
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .summary {
+        margin-top: 18px;
+        color: var(--muted);
+        line-height: 1.85;
+        font-size: 0.98rem;
+      }
+
+      .action-stack,
+      .nav-stack,
+      .meta-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 160ms ease;
+      }
+
+      .action.primary {
+        color: white;
+        background: linear-gradient(135deg, var(--accent), #f28f45);
+      }
+
+      .action.secondary {
+        color: var(--ink);
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.62);
+      }
+
+      .action:hover,
+      .action:focus-visible {
+        transform: translateY(-1px);
+      }
+
+      .meta-label {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .meta-value {
+        margin-top: 4px;
+        font-size: 0.98rem;
+        line-height: 1.55;
+      }
+
+      .nav-stack a {
+        padding: 12px 14px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transition: 160ms ease;
+      }
+
+      .nav-stack a:hover,
+      .nav-stack a:focus-visible {
+        border-color: var(--line);
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .stat-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .stat-item {
+        padding: 14px 0 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .stat-item:first-child {
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .stat-value {
+        font-size: 1.9rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+
+      .stat-label {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        line-height: 1.6;
+        text-transform: uppercase;
+      }
+
+      .content {
+        display: grid;
+        gap: 18px;
+      }
+
+      .section {
+        padding: 24px 26px;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        margin-top: 10px;
+        font-size: clamp(1.8rem, 2.6vw, 3rem);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .section-note {
+        max-width: 44ch;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 14px;
+      }
+
+      .summary-card,
+      .quote-card,
+      .experience-card,
+      .lens-card,
+      .list-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.62);
+      }
+
+      .summary-card,
+      .quote-card,
+      .lens-card,
+      .list-card {
+        padding: 20px;
+      }
+
+      .quote-card {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.66)),
+          linear-gradient(135deg, rgba(231, 111, 18, 0.08), rgba(15, 118, 110, 0.06));
+      }
+
+      .quote-line {
+        font-size: 1.35rem;
+        line-height: 1.45;
+        letter-spacing: -0.03em;
+      }
+
+      .quote-support,
+      .body-copy {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .tag {
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .filter-button {
+        padding: 11px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 160ms ease;
+      }
+
+      .filter-button.active {
+        color: white;
+        border-color: transparent;
+        background: linear-gradient(135deg, var(--teal), var(--navy));
+      }
+
+      .lens-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .lens-card {
+        transition: 160ms ease;
+      }
+
+      .lens-card.dimmed,
+      .experience-card.dimmed,
+      .tool-group.dimmed {
+        opacity: 0.4;
+        transform: scale(0.985);
+      }
+
+      .lens-number {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+      }
+
+      .lens-card h3,
+      .list-card h3 {
+        margin: 16px 0 0;
+        font-size: 1.28rem;
+        line-height: 1.16;
+      }
+
+      .lens-card p,
+      .list-card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        line-height: 1.78;
+      }
+
+      .experience-stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .experience-card {
+        overflow: hidden;
+        transition: 160ms ease;
+      }
+
+      .experience-card summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 20px;
+      }
+
+      .experience-card summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .experience-top {
+        display: grid;
+        grid-template-columns: 150px 1fr auto;
+        gap: 18px;
+      }
+
+      .experience-date {
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .experience-role {
+        margin: 0;
+        font-size: 1.35rem;
+        line-height: 1.14;
+      }
+
+      .experience-company {
+        margin-top: 6px;
+        color: var(--teal);
+        font-size: 0.97rem;
+        font-weight: 800;
+      }
+
+      .experience-toggle {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .experience-body {
+        padding: 0 20px 20px 188px;
+      }
+
+      .experience-focus {
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .bullet-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .bullet {
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: white;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .tool-grid,
+      .cred-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .tool-group {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.62);
+        transition: 160ms ease;
+      }
+
+      .tool-group h3 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .pill-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .pill {
+        padding: 9px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .list-card ul {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+
+      .list-card li {
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: white;
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      @media (max-width: 1180px) {
+        .frame,
+        .summary-grid,
+        .lens-grid,
+        .tool-grid,
+        .cred-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .rail {
+          position: static;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .experience-top {
+          grid-template-columns: 1fr;
+        }
+
+        .experience-body {
+          padding: 0 20px 20px;
+        }
+
+        .bullet-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .shell {
+          width: min(100vw - 16px, 1320px);
+        }
+
+        .panel,
+        .section {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="frame">
+        <aside class="rail">
+          <section class="panel rail-header">
+            <div class="kicker"><span class="kicker-dot"></span> Interactive Resume</div>
+            <h1>Naveed Khaliq</h1>
+            <div class="role">Senior Technical Project Manager</div>
+            <p class="summary">
+              Senior Technical Project Manager with 25+ years delivering high-stakes AI and enterprise systems across banking, healthcare, and retail. Specialized in Agentic AI delivery and AI governance.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="action-stack">
+              <a class="action primary" href="/assets/resume/Resume_Naveed_Khaliq_MASTER_V2.docx" download>Download Resume</a>
+              <a class="action secondary" href="https://linkedin.com/in/naveed-khaliq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <button class="action secondary" id="copyEmailButton" type="button">Copy Email</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="meta-stack">
+              <div>
+                <div class="meta-label">Email</div>
+                <div class="meta-value">nk.naveedkhaliq@gmail.com</div>
+              </div>
+              <div>
+                <div class="meta-label">Phone</div>
+                <div class="meta-value">416.877.7747</div>
+              </div>
+              <div>
+                <div class="meta-label">Location</div>
+                <div class="meta-value">Greater Toronto Area, ON</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="kicker">Navigate</div>
+            <nav class="nav-stack" style="margin-top: 14px;">
+              <a href="#executive-summary">Executive Summary</a>
+              <a href="#lenses">Resume Lenses</a>
+              <a href="#experience">Experience</a>
+              <a href="#toolkit">Toolkit</a>
+              <a href="#credentials">Credentials</a>
+            </nav>
+          </section>
+
+          <section class="panel">
+            <div class="kicker">Key Metrics</div>
+            <div class="stat-list" style="margin-top: 14px;">
+              <div class="stat-item">
+                <div class="stat-value">25+</div>
+                <div class="stat-label">Years of delivery leadership</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">$25M</div>
+                <div class="stat-label">Largest governed program</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">2000+</div>
+                <div class="stat-label">Healthcare facilities in migration scope</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">99.99%</div>
+                <div class="stat-label">Uptime maintained in cloud transformation</div>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <main class="content">
+          <section class="section" id="executive-summary">
+            <div class="section-head">
+              <div>
+                <div class="kicker">Executive Summary</div>
+                <div class="section-title">Resume-first, denser, and built for scanning.</div>
+              </div>
+              <div class="section-note">
+                This version is intentionally more like an interactive dossier than a portfolio page. It is meant to help someone assess experience quickly.
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="summary-card">
+                <div class="kicker">Core Positioning</div>
+                <p class="body-copy">
+                  Senior Technical Project Manager with 25+ years delivering high-stakes AI, cloud, and enterprise transformation across banking, healthcare, and retail. Specialized in Agentic AI delivery and AI governance, converting regulatory and operational requirements into auditable, execution-ready implementation playbooks.
+                </p>
+                <div class="tags">
+                  <span class="tag">AI / GenAI Delivery</span>
+                  <span class="tag">Program Leadership</span>
+                  <span class="tag">Cloud Modernization</span>
+                  <span class="tag">AI Governance</span>
+                  <span class="tag">Banking</span>
+                  <span class="tag">Healthcare</span>
+                </div>
+              </div>
+
+              <div class="quote-card">
+                <div class="kicker">Operating Line</div>
+                <div class="quote-line">
+                  Lead complex transformation work where executive trust, delivery discipline, and implementation detail all have to hold together.
+                </div>
+                <p class="quote-support">
+                  Strength in translating ambiguity into structure, and structure into execution momentum.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="lenses">
+            <div class="section-head">
+              <div>
+                <div class="kicker">Resume Lenses</div>
+                <div class="section-title">Filter the resume by capability.</div>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <button class="filter-button active" type="button" data-filter="all">All</button>
+              <button class="filter-button" type="button" data-filter="ai">AI / GenAI</button>
+              <button class="filter-button" type="button" data-filter="program">Program Delivery</button>
+              <button class="filter-button" type="button" data-filter="cloud">Cloud / Data</button>
+              <button class="filter-button" type="button" data-filter="governance">Governance</button>
+            </div>
+
+            <div class="lens-grid">
+              <article class="lens-card" data-tags="ai governance">
+                <span class="lens-number">01</span>
+                <h3>AI and GenAI Delivery</h3>
+                <p>Agentic AI, LLM orchestration, AI governance, HITL design, multi-model architecture, and prompt engineering.</p>
+              </article>
+              <article class="lens-card" data-tags="program governance">
+                <span class="lens-number">02</span>
+                <h3>Program Delivery</h3>
+                <p>Large-scale programs, SAFe / Agile / Scrum, risk and dependency management, P&amp;L ownership, compliance oversight, and change management.</p>
+              </article>
+              <article class="lens-card" data-tags="cloud ai">
+                <span class="lens-number">03</span>
+                <h3>Cloud and Data</h3>
+                <p>Azure, AWS, GCP, Azure Data Factory, Databricks, Snowflake, Power BI, MLOps, and CI/CD.</p>
+              </article>
+              <article class="lens-card" data-tags="governance program">
+                <span class="lens-number">04</span>
+                <h3>Stakeholder and Governance</h3>
+                <p>Executive reporting, multi-vendor coordination, SOW management, regulatory compliance, and AI governance frameworks.</p>
+              </article>
+              <article class="lens-card" data-tags="ai cloud">
+                <span class="lens-number">05</span>
+                <h3>Selected Outcomes</h3>
+                <p>3-month memory-augmented RAG platform, $25M banking transformation, and AWS-to-Azure migration across 2,000+ facilities.</p>
+              </article>
+              <article class="lens-card" data-tags="program governance">
+                <span class="lens-number">06</span>
+                <h3>Leadership Style</h3>
+                <p>Translate complexity into momentum, use governance to help delivery, and bridge strategy with implementation reality.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="experience">
+            <div class="section-head">
+              <div>
+                <div class="kicker">Experience</div>
+                <div class="section-title">Recent roles and contribution detail.</div>
+              </div>
+              <div class="section-note">
+                Expand each role for focus areas and concrete execution snapshots.
+              </div>
+            </div>
+
+            <div class="experience-stack">
+              <details class="experience-card" open data-tags="ai cloud governance">
+                <summary>
+                  <div class="experience-top">
+                    <div class="experience-date">Jul 2025 - Present</div>
+                    <div>
+                      <h3 class="experience-role">Technical Project Manager</h3>
+                      <div class="experience-company">Al Sabaa Al Arabia</div>
+                    </div>
+                    <div class="experience-toggle">Open</div>
+                  </div>
+                </summary>
+                <div class="experience-body">
+                  <div class="experience-focus">AI platform delivery for IoT smart facility management and memory-augmented RAG systems.</div>
+                  <div class="bullet-grid">
+                    <div class="bullet">Architected a model-agnostic multi-LLM RAG foundation for both customer and internal content workstreams.</div>
+                    <div class="bullet">Pioneered spec-based development with structured context systems to make AI agent decisions traceable and auditable.</div>
+                    <div class="bullet">Delivered an AI-enabled IoT smart facility platform spanning CCTV, access control, energy management, and predictive maintenance.</div>
+                    <div class="bullet">Operationalized AI content generation pipelines with MCP-connected tools in a governed human-review workflow.</div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="experience-card" data-tags="ai program">
+                <summary>
+                  <div class="experience-top">
+                    <div class="experience-date">Dec 2024 - Jun 2025</div>
+                    <div>
+                      <h3 class="experience-role">Senior AI Delivery Consultant</h3>
+                      <div class="experience-company">Independent Practice</div>
+                    </div>
+                    <div class="experience-toggle">Closed</div>
+                  </div>
+                </summary>
+                <div class="experience-body">
+                  <div class="experience-focus">AI solution delivery with P&amp;L ownership across agentic automation and strategic consulting.</div>
+                  <div class="bullet-grid">
+                    <div class="bullet">Designed an agentic micro-SaaS using n8n that compressed idea-to-business-plan work to under 30 minutes.</div>
+                    <div class="bullet">Built a vision-enabled AI market analysis platform reducing manual analysis time by 70%.</div>
+                    <div class="bullet">Delivered enterprise AI readiness assessments with prioritized roadmaps and ROI targets.</div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="experience-card" data-tags="program governance ai">
+                <summary>
+                  <div class="experience-top">
+                    <div class="experience-date">Dec 2022 - Oct 2024</div>
+                    <div>
+                      <h3 class="experience-role">Senior Technical Project Manager</h3>
+                      <div class="experience-company">NCR Corporation</div>
+                    </div>
+                    <div class="experience-toggle">Closed</div>
+                  </div>
+                </summary>
+                <div class="experience-body">
+                  <div class="experience-focus">Digital banking transformation, teller modernization, vendor integration, and regulated delivery.</div>
+                  <div class="bullet-grid">
+                    <div class="bullet">Led an 8-phase, $25M digital banking modernization program across 12 global Scrum teams under SAFe.</div>
+                    <div class="bullet">Managed cross-stream delivery spanning software, hardware, vendor integration, QA, and offshore teams.</div>
+                    <div class="bullet">Owned full program governance with P&amp;L accountability, RAID, change control, escalations, and executive reporting.</div>
+                    <div class="bullet">Supported operationalization of AI/ML fraud detection capabilities with monitoring and production readiness coordination.</div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="experience-card" data-tags="cloud governance">
+                <summary>
+                  <div class="experience-top">
+                    <div class="experience-date">Oct 2020 - Oct 2022</div>
+                    <div>
+                      <h3 class="experience-role">Technical Program Manager</h3>
+                      <div class="experience-company">PointClickCare</div>
+                    </div>
+                    <div class="experience-toggle">Closed</div>
+                  </div>
+                </summary>
+                <div class="experience-body">
+                  <div class="experience-focus">Healthcare analytics transformation, cloud migration, compliance leadership, and data modernization.</div>
+                  <div class="bullet-grid">
+                    <div class="bullet">Directed AWS-to-Azure migration across 2,000+ facilities with 99.99% uptime and 30% cost reduction.</div>
+                    <div class="bullet">Managed ETL pipeline redesign processing 1M+ records per day across post-acquisition modernization.</div>
+                    <div class="bullet">Led HIPAA audit delivery and established repeatable governance routines for audit readiness.</div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="experience-card" data-tags="cloud program">
+                <summary>
+                  <div class="experience-top">
+                    <div class="experience-date">Aug 2018 - Sep 2020</div>
+                    <div>
+                      <h3 class="experience-role">Director of Engineering</h3>
+                      <div class="experience-company">Teradata Corporation</div>
+                    </div>
+                    <div class="experience-toggle">Closed</div>
+                  </div>
+                </summary>
+                <div class="experience-body">
+                  <div class="experience-focus">Enterprise CRM and retail analytics modernization for Fortune 100 clients.</div>
+                  <div class="bullet-grid">
+                    <div class="bullet">Led modernization of retail analytics platforms for Fortune 100 retailers including Walmart and Home Depot.</div>
+                    <div class="bullet">Directed migration of CRM and analytics capabilities to Azure microservices across multi-release programs.</div>
+                    <div class="bullet">Built and scaled global engineering teams and centers of excellence for automation, testing, and cloud certification.</div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="section" id="toolkit">
+            <div class="section-head">
+              <div>
+                <div class="kicker">Toolkit</div>
+                <div class="section-title">Capabilities and tools grouped for quick assessment.</div>
+              </div>
+            </div>
+
+            <div class="tool-grid">
+              <article class="tool-group" data-tags="ai governance">
+                <h3>AI and GenAI</h3>
+                <div class="pill-wrap">
+                  <span class="pill">OpenAI</span>
+                  <span class="pill">Claude</span>
+                  <span class="pill">Gemini</span>
+                  <span class="pill">RAG</span>
+                  <span class="pill">LangChain</span>
+                  <span class="pill">LangGraph</span>
+                  <span class="pill">MCP</span>
+                  <span class="pill">n8n</span>
+                </div>
+              </article>
+
+              <article class="tool-group" data-tags="program governance">
+                <h3>Program Delivery</h3>
+                <div class="pill-wrap">
+                  <span class="pill">Jira</span>
+                  <span class="pill">Azure DevOps</span>
+                  <span class="pill">Confluence</span>
+                  <span class="pill">Jira Align</span>
+                  <span class="pill">MS Project</span>
+                  <span class="pill">SAFe</span>
+                  <span class="pill">Scrum</span>
+                  <span class="pill">Miro</span>
+                </div>
+              </article>
+
+              <article class="tool-group" data-tags="cloud ai">
+                <h3>Data and Analytics</h3>
+                <div class="pill-wrap">
+                  <span class="pill">ADF</span>
+                  <span class="pill">Databricks</span>
+                  <span class="pill">Snowflake</span>
+                  <span class="pill">Power BI</span>
+                  <span class="pill">SQL</span>
+                  <span class="pill">Python</span>
+                </div>
+              </article>
+
+              <article class="tool-group" data-tags="cloud">
+                <h3>Cloud and Infrastructure</h3>
+                <div class="pill-wrap">
+                  <span class="pill">Azure</span>
+                  <span class="pill">AWS</span>
+                  <span class="pill">GCP</span>
+                  <span class="pill">CI/CD</span>
+                  <span class="pill">Jenkins</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section" id="credentials">
+            <div class="section-head">
+              <div>
+                <div class="kicker">Credentials</div>
+                <div class="section-title">Formal credentials and high-value proof points.</div>
+              </div>
+            </div>
+
+            <div class="cred-grid">
+              <article class="list-card">
+                <h3>Certifications</h3>
+                <ul>
+                  <li>Project Management Professional (PMP) - PMI</li>
+                  <li>Certified ScrumMaster (CSM) - Scrum Alliance</li>
+                  <li>SAFe Release Train Engineer (RTE) - Scaled Agile</li>
+                  <li>AWS Certified Solutions Architect - Associate</li>
+                  <li>Microsoft Certified: Azure Administrator Associate</li>
+                  <li>Google Cloud Platform (GCP) Engineer</li>
+                </ul>
+              </article>
+
+              <article class="list-card">
+                <h3>Selected Highlights</h3>
+                <ul>
+                  <li>Delivered a memory-augmented RAG platform in 3 months versus a 9-month traditional delivery model, reducing estimated delivery cost by about $900K.</li>
+                  <li>Orchestrated a $25M digital banking transformation at NCR across 12 global Scrum teams under SAFe.</li>
+                  <li>Directed an AWS-to-Azure cloud migration for 2,000+ healthcare facilities with 99.99% uptime and 30% infrastructure cost reduction.</li>
+                  <li>Scaled an $8M+ customer funded development program at Teradata, delivering 25+ Fortune 100 initiatives with 100% on-time completion and 95% client satisfaction.</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      const filterTargets = document.querySelectorAll('[data-tags]');
+
+      function applyFilter(filter) {
+        filterButtons.forEach((button) => {
+          button.classList.toggle('active', button.dataset.filter === filter);
+        });
+
+        filterTargets.forEach((target) => {
+          const tags = (target.dataset.tags || '').split(' ');
+          const matches = filter === 'all' || tags.includes(filter);
+          target.classList.toggle('dimmed', !matches);
+        });
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => applyFilter(button.dataset.filter));
+      });
+
+      const copyEmailButton = document.getElementById('copyEmailButton');
+      if (copyEmailButton) {
+        copyEmailButton.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('nk.naveedkhaliq@gmail.com');
+            copyEmailButton.textContent = 'Email Copied';
+            setTimeout(() => {
+              copyEmailButton.textContent = 'Copy Email';
+            }, 1800);
+          } catch (error) {
+            copyEmailButton.textContent = 'Copy Failed';
+            setTimeout(() => {
+              copyEmailButton.textContent = 'Copy Email';
+            }, 1800);
+          }
+        });
+      }
+
+      document.querySelectorAll('.experience-card').forEach((card) => {
+        card.addEventListener('toggle', () => {
+          const label = card.querySelector('.experience-toggle');
+          if (label) {
+            label.textContent = card.open ? 'Open' : 'Closed';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -2,76 +2,74 @@ import { NavLink, ProjectCard, SocialLink, Theme, TimelineItem, Testimonial } fr
 import { ASSETS } from './assets.ts';
 import { siteImages } from './data/siteImages.ts';
 
-export * from './assets.ts'; 
+export * from './assets.ts';
 
 export const heroContent = {
-  headline: "Building the bridge between Vision & Execution.",
+  headline: 'Leading AI, Cloud, and Enterprise Delivery.',
   subheadline:
-    "Senior Technical Program & Project Leader delivering large-scale transformation across AI, Cloud, and Enterprise Modernization.",
+    'Senior Technical Project Manager delivering high-stakes AI and enterprise systems across banking, healthcare, and retail.',
   valueStatement:
-    "Leading strategy and execution for complex global initiatives across Healthcare, Banking, and Retail.",
+    'Specialized in Agentic AI delivery, AI governance, cloud transformation, and execution-ready delivery leadership.',
   pills: [
-    "AI & Cloud Transformation",
-    "Global Program Leadership",
-    "Digital Modernization",
-    "Fortune 500 Delivery",
-    "Strategic Excellence"
+    'Agentic AI Delivery',
+    'AI Governance',
+    'Cloud Modernization',
+    'Regulated Delivery',
+    'Executive Program Leadership',
   ],
   metrics: [
-    { value: "25+", label: "Years Experience" },
-    { value: "$50M+", label: "Programs Delivered" },
-    { value: "25+", label: "Enterprise Initiatives" }
-  ]
+    { value: '25+', label: 'Years Experience' },
+    { value: '$25M', label: 'Largest Governed Program' },
+    { value: '99.99%', label: 'Uptime Maintained' },
+  ],
 };
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' }, 
-  { label: 'Work', href: '/work' },
-  { label: 'Personal Projects', href: '/personal-projects' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Prompts', href: '/prompts' },
-  { label: 'Certifications', href: '/certifications' },
+  { label: 'About', href: '/about' },
+  { label: 'Case Studies', href: '/case-studies' },
+  { label: 'Insights', href: '/insights' },
+  { label: 'Resume', href: '/resume' },
   { label: 'Contact', href: '/#contact' },
 ];
 
 export const CARDS_DATA: ProjectCard[] = [
   {
     id: '1',
-    title: 'Enterprise Cloud Migration',
-    subtitle: 'Leading a 500+ server migration to AWS.',
+    title: 'Digital Banking Transformation',
+    subtitle: 'Led an 8-phase, $25M teller modernization program across 12 global Scrum teams.',
     category: 'Work',
     imagePlaceholder: siteImages.work,
-    link: '/work',
+    link: '/case-studies',
   },
   {
     id: '2',
-    title: 'AI Productivity Suite',
-    subtitle: 'Open source toolset for PMs using Gemini.',
+    title: 'Agentic AI Delivery Systems',
+    subtitle: 'Selected personal builds focused on RAG, agent workflows, and governed AI execution.',
     category: 'Personal',
     imagePlaceholder: siteImages.personal,
-    link: '/personal-projects',
+    link: '/case-studies',
   },
   {
     id: '3',
-    title: 'The Future of Agile',
-    subtitle: 'Thoughts on methodology in the AI era.',
+    title: 'AI Governance and Delivery',
+    subtitle: 'Insights on regulated AI, execution discipline, and transformation leadership.',
     category: 'Blog',
     imagePlaceholder: siteImages.blog,
-    link: '/blog',
+    link: '/insights',
   },
   {
     id: '4',
-    title: 'Prompt Engineering Library',
-    subtitle: 'Curated system instructions for complex tasks.',
+    title: 'AI Playbooks',
+    subtitle: 'Structured prompt and operating frameworks for TPM and delivery work.',
     category: 'Prompt',
     imagePlaceholder: siteImages.prompts,
     link: '/prompts',
   },
   {
     id: '5',
-    title: 'PMP & Scrum Master',
-    subtitle: 'Certified Professional Achievements.',
+    title: 'PMP, CSM, and SAFe RTE',
+    subtitle: 'Professional and cloud certifications aligned to enterprise delivery.',
     category: 'Certification',
     imagePlaceholder: siteImages.certifications,
     link: '/certifications',
@@ -81,82 +79,82 @@ export const CARDS_DATA: ProjectCard[] = [
 export const TIMELINE_DATA: TimelineItem[] = [
   {
     id: 'tm1',
-    year: '2024 – Present',
-    role: 'Senior Technical Project Manager',
-    company: 'Consultant – AI & SaaS Programs',
-    description: 'Delivering concept-to-MVP for AI platforms and micro-SaaS automation.',
+    year: '2025 - Present',
+    role: 'Technical Project Manager',
+    company: 'Al Sabaa Al Arabia',
+    description: 'Leading AI platform delivery across IoT smart facility systems and memory-augmented RAG solutions.',
   },
   {
     id: 'tm2',
-    year: '2022 – 2024',
-    role: 'Senior Technical Project Manager',
-    company: 'NCR Corporation',
-    description: 'Led $25M banking modernization and AI/ML fraud prevention initiatives.',
+    year: '2024 - 2025',
+    role: 'Senior AI Delivery Consultant',
+    company: 'Independent Practice',
+    description: 'Delivered agentic automation, AI readiness assessments, and AI solution delivery with P&L ownership.',
   },
   {
     id: 'tm3',
-    year: '2020 – 2022',
-    role: 'Director / Technical Program Manager',
-    company: 'PointClickCare',
-    description: 'Directed Azure migration and healthcare data platform modernization.',
+    year: '2022 - 2024',
+    role: 'Senior Technical Project Manager',
+    company: 'NCR Corporation',
+    description: 'Led an 8-phase, $25M digital banking modernization program under SAFe with global teams and regulated delivery.',
   },
   {
     id: 'tm4',
-    year: '2018 – 2020',
-    role: 'Director of Engineering',
-    company: 'Teradata',
-    description: 'Transformed CRM and Retail Analytics into cloud-native SaaS platforms.',
+    year: '2020 - 2022',
+    role: 'Technical Program Manager',
+    company: 'PointClickCare',
+    description: 'Directed AWS-to-Azure migration across 2,000+ healthcare facilities while maintaining 99.99% uptime.',
   },
   {
     id: 'tm5',
-    year: '2001 – 2018',
-    role: 'Leadership & Engineering Roles',
-    company: 'NCR & Teradata',
-    description: 'Established CI/CD foundations and led 25+ enterprise delivery projects.',
+    year: '2018 - 2020',
+    role: 'Director of Engineering',
+    company: 'Teradata Corporation',
+    description: 'Modernized enterprise CRM and retail analytics platforms for Fortune 100 clients and scaled global engineering teams.',
   },
 ];
 
 export const TESTIMONIALS_DATA: Testimonial[] = [
   {
     id: '1',
-    quote: "Naveed brings an exceptional balance of technical depth and strategic vision. He transformed our delivery process.",
-    author: "Sarah Jenkins",
-    role: "VP of Engineering @ Fintech Co"
+    quote: 'Naveed brings an exceptional balance of technical depth and strategic vision. He transformed our delivery process.',
+    author: 'Sarah Jenkins',
+    role: 'VP of Engineering @ Fintech Co',
   },
   {
     id: '2',
-    quote: "One of the few leaders who can speak fluent engineer and fluent executive. A rare talent in program management.",
-    author: "David Chen",
-    role: "CTO @ HealthTech Startup"
+    quote: 'One of the few leaders who can speak fluent engineer and fluent executive. A rare talent in program management.',
+    author: 'David Chen',
+    role: 'CTO @ HealthTech Startup',
   },
   {
     id: '3',
-    quote: "His ability to manage complex risks while keeping the team motivated is unmatched. Delivered our project 2 weeks early.",
-    author: "Elena Rodriguez",
-    role: "Product Director @ Retail Giant"
+    quote: 'His ability to manage complex risks while keeping the team motivated is unmatched. Delivered our project 2 weeks early.',
+    author: 'Elena Rodriguez',
+    role: 'Product Director @ Retail Giant',
   },
   {
     id: '4',
-    quote: "Absolute clarity in communication. Naveed turned our chaotic roadmap into a well-oiled machine.",
-    author: "Michael Chang",
-    role: "Senior Product Manager @ SaaS Inc"
+    quote: 'Absolute clarity in communication. Naveed turned our chaotic roadmap into a well-oiled machine.',
+    author: 'Michael Chang',
+    role: 'Senior Product Manager @ SaaS Inc',
   },
   {
     id: '5',
-    quote: "The prompt engineering library he built saved our support team hundreds of hours. Innovative thinker.",
-    author: "Jessica Alverez",
-    role: "Head of Operations @ AI Corp"
+    quote: 'The prompt engineering library he built saved our support team hundreds of hours. Innovative thinker.',
+    author: 'Jessica Alverez',
+    role: 'Head of Operations @ AI Corp',
   },
   {
     id: '6',
-    quote: "A true mentor and leader. He not only manages projects but elevates everyone around him.",
-    author: "Robert Smith",
-    role: "Lead Developer @ Tech Solutions"
-  }
+    quote: 'A true mentor and leader. He not only manages projects but elevates everyone around him.',
+    author: 'Robert Smith',
+    role: 'Lead Developer @ Tech Solutions',
+  },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { platform: 'LinkedIn', url: '#', iconName: 'Linkedin' },
+  { platform: 'LinkedIn', url: 'https://linkedin.com/in/naveed-khaliq', iconName: 'Linkedin' },
   { platform: 'GitHub', url: '#', iconName: 'Github' },
 ];
 
@@ -181,7 +179,7 @@ export const getThemeStyles = (theme: Theme) => {
       return {
         bg: 'bg-slate-50',
         text: 'text-slate-900',
-        textMuted: 'text-slate-500', 
+        textMuted: 'text-slate-500',
         accent: 'text-orange-600',
         accentBg: 'bg-orange-600',
         accentBorder: 'border-orange-200',

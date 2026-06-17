@@ -4,6 +4,7 @@ import { ArrowUpRight, Folder, FileText, Terminal, Award } from 'lucide-react';
 import { useTheme } from './ThemeContext.tsx';
 import { getThemeStyles } from '../constants.ts';
 import { usePortfolioData } from '../hooks/usePortfolioData.ts';
+import AssetImage from './AssetImage.tsx';
 
 const CardsSection: React.FC = () => {
   const { theme } = useTheme();
@@ -93,7 +94,7 @@ const CardsSection: React.FC = () => {
               >
                 <div className="h-56 overflow-hidden relative">
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10"></div>
-                  <img src={card.imagePlaceholder} alt={card.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <AssetImage src={card.imagePlaceholder} alt={card.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                   <div className={`absolute top-4 left-4 p-3 rounded-xl backdrop-blur-xl bg-white/20 text-white z-20 border border-white/20`}>{getIcon(card.category)}</div>
                 </div>
                 <div className="p-8">

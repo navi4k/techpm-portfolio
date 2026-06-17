@@ -7,54 +7,64 @@ export interface ExperienceItem {
 
 export const experienceData: ExperienceItem[] = [
   {
-    role: "Senior Technical Project Manager",
-    company: "Strategic Consultant",
-    years: "2024 – 2025",
+    role: 'Technical Project Manager',
+    company: 'Al Sabaa Al Arabia',
+    years: 'Jul 2025 - Present',
     bullets: [
-      "Delivered concept-to-MVP for an AI-enabled IoT automation platform.",
-      "Built cloud-native micro-SaaS AI apps including VibePRD and NLP-driven workflows.",
-      "Created AI Ops governance including prompt engineering and model evaluation workflows."
-    ]
+      'Architected a model-agnostic multi-LLM RAG foundation supporting customer and internal content workstreams.',
+      'Pioneered spec-based development with auditable context systems for AI agent decisions.',
+      'Delivered an AI-enabled IoT smart facility platform with anomaly detection and predictive maintenance.',
+    ],
   },
   {
-    role: "Senior Technical Project Manager",
-    company: "NCR",
-    years: "2022 – 2024",
+    role: 'Senior AI Delivery Consultant',
+    company: 'Independent Practice',
+    years: 'Dec 2024 - Jun 2025',
     bullets: [
-      "Led $25M banking modernization across 600+ branches.",
-      "Achieved 99.9% reliability with production governance and incident lifecycle leadership.",
-      "Operationalized AI/ML fraud models with a 40% accuracy increase."
-    ]
+      'Designed an agentic micro-SaaS using n8n that compressed idea-to-business-plan work to under 30 minutes.',
+      'Built a vision-enabled AI market analysis platform reducing manual analysis time by 70%.',
+      'Delivered enterprise AI readiness assessments with prioritized roadmaps and ROI targets.',
+    ],
   },
   {
-    role: "Director / Technical Program Manager",
-    company: "PointClickCare",
-    years: "2020 – 2022",
+    role: 'Senior Technical Project Manager',
+    company: 'NCR Corporation',
+    years: 'Dec 2022 - Oct 2024',
     bullets: [
-      "Directed Azure migration with 99.99% uptime and 30% cost reduction.",
-      "Modernized 1M+ daily healthcare data pipelines using DataOps automation.",
-      "Led AI/ML analytics operations for 2,000+ facilities."
-    ]
+      'Led an 8-phase, $25M digital banking modernization program across 12 global Scrum teams under SAFe.',
+      'Managed software, hardware, vendor integration, QA, and offshore dependencies across every delivery phase.',
+      'Supported operationalization of AI/ML fraud detection capabilities with production readiness coordination.',
+    ],
   },
   {
-    role: "Director of Engineering",
-    company: "Teradata",
-    years: "2018 – 2020",
+    role: 'Technical Program Manager',
+    company: 'PointClickCare',
+    years: 'Oct 2020 - Oct 2022',
     bullets: [
-      "Modernized CRM and Retail Analytics platforms into cloud-native SaaS.",
-      "Improved scalability by 3× and reduced incidents through automation and monitoring.",
-      "Led global engineering and production support teams."
-    ]
+      'Directed AWS-to-Azure migration across 2,000+ facilities with 99.99% uptime and 30% cost reduction.',
+      'Managed ETL pipeline redesign processing 1M+ records per day across post-acquisition modernization.',
+      'Led HIPAA audit delivery and established repeatable governance routines for audit readiness.',
+    ],
   },
   {
-    role: "Earlier Roles",
-    company: "NCR & Teradata",
-    years: "2001 – 2018",
+    role: 'Director of Engineering',
+    company: 'Teradata Corporation',
+    years: 'Aug 2018 - Sep 2020',
     bullets: [
-      "Delivered 25+ custom enterprise projects generating $8M+ revenue.",
-      "Led Agile transformation improving predictability by 70%.",
-      "Built high-volume pipelines (10M+ tx/day) with 99.99% availability.",
-      "Established CI/CD automation and cloud certification initiatives (Azure, AWS, GCP)."
-    ]
-  }
+      'Led modernization of retail analytics platforms for Fortune 100 retailers including Walmart and Home Depot.',
+      'Directed migration of CRM and analytics capabilities to Azure microservices across multi-release programs.',
+      'Built and scaled global engineering teams and centers of excellence for automation, testing, and cloud certification.',
+    ],
+  },
+  {
+    role: 'Earlier Roles',
+    company: 'Teradata and NCR Corporation',
+    years: '1998 - 2018',
+    bullets: [
+      'Established and led an $8M+ customer funded development program delivering 25+ Fortune 100 initiatives.',
+      'Achieved 100% on-time delivery and 95% client satisfaction through structured governance and executive reporting.',
+      'Built resilient enterprise data pipelines supporting 10M+ transactions per day at 99.99% availability.',
+      'Championed Agile transformation and test automation reducing regression testing time by 80%.',
+    ],
+  },
 ];

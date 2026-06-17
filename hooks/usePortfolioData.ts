@@ -4,6 +4,20 @@ import { queryHasura } from '../lib/hasura.ts';
 
 const ASSET_BASE_URL = 'https://assets.effipm.cloud';
 
+function isAllowedForSection(section: string, item: any) {
+  if (section === 'blog') {
+    // Insights should only show content explicitly modeled as blog/insight content.
+    // Carousel visuals are still supported here, but they should also use content_type='blog'.
+    return item.content_type === 'blog';
+  }
+
+  if (section === 'work') {
+    return item.content_type === 'work';
+  }
+
+  return true;
+}
+
 export function usePortfolioData(section: string = 'blog') {
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -61,12 +75,16 @@ export function usePortfolioData(section: string = 'blog') {
         // If DB has items, map them. 
         // Logic check: if "featured" only has 1 item, it's better to fallback to curated local list of 5
         if (itemsData && itemsData.content_items && itemsData.content_items.length > 0) {
-          if (section === 'featured' && itemsData.content_items.length < 3) {
+          const filteredItems = itemsData.content_items.filter((item: any) =>
+            isAllowedForSection(section, item)
+          );
+
+          if (section === 'featured' && filteredItems.length < 3) {
              handleFallback(section);
              return;
           }
 
-          const mappedItems = itemsData.content_items.map((item: any) => {
+          const mappedItems = filteredItems.map((item: any) => {
             return {
               id: item.id,
               title: item.title,
@@ -85,9 +103,13 @@ export function usePortfolioData(section: string = 'blog') {
               points: [item.subtitle]
             };
           });
-          
-          setItems(mappedItems);
-          setIsFromDb(true);
+
+          if (mappedItems.length > 0) {
+            setItems(mappedItems);
+            setIsFromDb(true);
+          } else {
+            handleFallback(section);
+          }
         } else {
           handleFallback(section);
         }

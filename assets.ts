@@ -9,7 +9,7 @@ import { AssetStructure } from './types.ts';
 
 export const ASSETS: AssetStructure = {
   hero: {
-    profile: "https://wsrv.nl/?url=http://46.202.177.237:9000/portfolioassets/hero/profile.png",
+    profile: "https://wsrv.nl/?url=http://46.202.177.237:9000/portfolioassets/hero/profile5.png",
     backgroundShapes: ["shape1.png", "shape2.png"], 
   },
   projects: {

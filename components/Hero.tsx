@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from './ThemeContext.tsx';
 import { getThemeStyles, ASSETS, SOCIAL_LINKS, heroContent } from '../constants.ts';
 import { Theme } from '../types.ts';
+import { resumeFilePath } from '../data/resumeData.ts';
 
 const Hero: React.FC = () => {
   const { theme } = useTheme();
@@ -12,7 +13,7 @@ const Hero: React.FC = () => {
   const navigate = useNavigate();
 
   const handleExplore = () => {
-    navigate('/work');
+    navigate('/case-studies');
   };
 
   const getIcon = (name: string) => {
@@ -127,10 +128,10 @@ const Hero: React.FC = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-6">
-               <button className={`flex items-center justify-center space-x-2 px-10 py-4 rounded-full font-bold text-lg transition-all hover:-translate-y-1 shadow-2xl ${styles.buttonPrimary}`}>
+               <a href={resumeFilePath} download className={`flex items-center justify-center space-x-2 px-10 py-4 rounded-full font-bold text-lg transition-all hover:-translate-y-1 shadow-2xl ${styles.buttonPrimary}`}>
                  <span>Download CV</span>
                  <Download size={20} />
-               </button>
+               </a>
                <button 
                  onClick={handleExplore}
                  className={`flex items-center justify-center space-x-2 px-10 py-4 rounded-full font-bold text-lg transition-all border ${styles.buttonSecondary}`}

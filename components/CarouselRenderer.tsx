@@ -12,6 +12,7 @@ import {
 import { useTheme } from './ThemeContext.tsx';
 import { getThemeStyles, SOCIAL_LINKS } from '../constants.ts';
 import { Theme } from '../types.ts';
+import AssetImage from './AssetImage.tsx';
 
 interface CarouselRendererProps {
   post: any;
@@ -88,8 +89,8 @@ const CarouselRenderer: React.FC<CarouselRendererProps> = ({ post, slides }) => 
         
         {/* Current Slide */}
         <div className="w-full h-full relative flex items-center justify-center bg-black/20">
-          <img 
-            src={slides[currentSlide]} 
+          <AssetImage
+            src={slides[currentSlide]}
             alt={`Slide ${currentSlide + 1}`}
             className={`w-full h-full object-contain transition-all duration-700 ease-in-out ${isFullScreen ? 'p-4' : ''}`}
           />

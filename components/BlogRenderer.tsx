@@ -1,18 +1,21 @@
-
 import React, { useEffect, useState } from 'react';
-import { Calendar, ShieldCheck, Loader2 } from 'lucide-react';
+import { Calendar, ShieldCheck, Loader2, AlertCircle } from 'lucide-react';
 import { useTheme } from './ThemeContext.tsx';
 import { getThemeStyles } from '../constants.ts';
 import { Theme } from '../types.ts';
 import { MDXProvider } from '@mdx-js/react';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
-import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
-// Fix: Import from uppercase MDXComponents to align with the root file casing in the build environment
-import { mdxComponents } from './MDXComponents';
-
-const ASSET_BASE_URL = 'https://assets.effipm.cloud';
+import {
+  Callout,
+  Center,
+  Image,
+  KeyPoints,
+  mdxComponents,
+} from './mdxComponents';
+import { preprocessContent } from '../lib/preprocessContent.ts';
+import AssetImage from './AssetImage.tsx';
 
 interface BlogRendererProps {
   post: any;
@@ -22,39 +25,48 @@ interface BlogRendererProps {
 const BlogRenderer: React.FC<BlogRendererProps> = ({ post, content }) => {
   const { theme } = useTheme();
   const styles = getThemeStyles(theme);
+  const components = {
+    ...mdxComponents,
+    Callout,
+    KeyPoints,
+    Image,
+    Center,
+  };
 
   const [MDXContent, setMDXContent] =
     useState<React.ComponentType<{ components?: any }> | null>(null);
+  const [compileError, setCompileError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!content) return;
 
     const compile = async () => {
       try {
-        const result = await evaluate(content, {
+        setCompileError(null);
+        setMDXContent(null);
+        const preparedContent = preprocessContent(content);
+
+        const result = await evaluate(preparedContent, {
           ...runtime,
-          remarkPlugins: [remarkParse, remarkGfm],
-          useMDXComponents: () => mdxComponents,
+          providerImportSource: '@mdx-js/react',
+          remarkPlugins: [remarkGfm],
+          useMDXComponents: () => components,
         } as any);
 
         setMDXContent(() => result.default);
-      } catch (err) {
+      } catch (err: any) {
         console.error('MDX compile error:', err);
+        setCompileError(err?.message || 'Unable to render article content.');
       }
     };
 
     compile();
   }, [content]);
 
-  const coverImageUrl = post?.cover_image
-    ? post.cover_image.startsWith('http')
-      ? post.cover_image
-      : `${ASSET_BASE_URL}/${post.cover_image}`
-    : null;
+  const coverImageUrl = post?.cover_image || null;
 
   return (
     <div className="animate-fade-in-up pb-[20vh] selection:bg-cyan-500/40 selection:text-white">
-      {/* Metadata Header */}
       <div
         className={`flex flex-wrap items-center justify-between gap-6 py-10 border-b mb-12 border-white/5 ${styles.textMuted}`}
       >
@@ -103,14 +115,13 @@ const BlogRenderer: React.FC<BlogRendererProps> = ({ post, content }) => {
         </div>
       </div>
 
-      {/* Optional Hero Image */}
       {coverImageUrl && (
         <div className="mb-20 relative group">
           <div
             className={`absolute -inset-4 rounded-[2.5rem] blur-3xl opacity-20 ${styles.accentBg}`}
           />
           <div className="relative rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl aspect-[21/9]">
-            <img
+            <AssetImage
               src={coverImageUrl}
               alt={post.title}
               className="w-full h-full object-cover"
@@ -119,22 +130,29 @@ const BlogRenderer: React.FC<BlogRendererProps> = ({ post, content }) => {
         </div>
       )}
 
-      {/* MDX Content */}
       <article
         className={`max-w-4xl mx-auto vibecode-engine ${styles.text} ${
           theme === Theme.DarkGradient ? 'dark-mode' : 'light-mode'
         }`}
       >
-        <MDXProvider components={mdxComponents}>
+        <MDXProvider components={components}>
           {MDXContent ? (
             <div className="mdx-rendered-content">
-              <MDXContent components={mdxComponents} />
+              <MDXContent components={components} />
+            </div>
+          ) : compileError ? (
+            <div className="flex flex-col items-center gap-4 py-20 text-center">
+              <AlertCircle className="w-10 h-10 text-red-400" />
+              <p className="text-sm font-bold uppercase tracking-widest text-red-300">
+                Article Render Error
+              </p>
+              <p className="max-w-2xl text-sm opacity-70">{compileError}</p>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-4 py-20 opacity-40">
               <Loader2 className="w-8 h-8 animate-spin" />
               <p className="text-xs font-bold uppercase tracking-widest">
-                Rendering Content…
+                Rendering Content...
               </p>
             </div>
           )}

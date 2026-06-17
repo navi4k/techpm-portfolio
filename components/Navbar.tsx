@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from './ThemeContext.tsx';
 import { Theme } from '../types.ts';
 import { NAV_LINKS, getThemeStyles } from '../constants.ts';
+import { resumeFilePath } from '../data/resumeData.ts';
 
 const Navbar: React.FC = () => {
   const { theme, setTheme } = useTheme();
@@ -100,7 +101,8 @@ const Navbar: React.FC = () => {
               <ThemeIcon />
             </button>
             <a
-              href="#"
+              href={resumeFilePath}
+              download
               className={`flex items-center space-x-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all transform hover:scale-105 ${styles.buttonPrimary}`}
             >
               <Download size={16} />
@@ -139,7 +141,8 @@ const Navbar: React.FC = () => {
             ))}
             <div className="pt-4 pb-2">
                <a
-                href="#"
+                href={resumeFilePath}
+                download
                 className={`flex w-full justify-center items-center space-x-2 px-5 py-3 rounded-lg font-bold ${styles.buttonPrimary}`}
               >
                 <Download size={18} />

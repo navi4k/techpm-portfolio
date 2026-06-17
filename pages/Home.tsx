@@ -1,19 +1,9 @@
 
 import React from 'react';
-import Hero from '../components/Hero.tsx';
-import CardsSection from '../components/CardsSection.tsx';
-import Timeline from '../components/Timeline.tsx';
-import Testimonials from '../components/Testimonials.tsx';
+import NewHome from './NewHome.tsx';
 
 const Home: React.FC = () => {
-  return (
-    <>
-      <Hero />
-      <CardsSection />
-      <Timeline />
-      <Testimonials />
-    </>
-  );
+  return <NewHome />;
 };
 
 export default Home;
