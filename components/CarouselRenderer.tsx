@@ -180,7 +180,7 @@ const CarouselRenderer: React.FC<CarouselRendererProps> = ({ post, slides }) => 
               </div>
               <p className={`text-sm md:text-base leading-relaxed font-medium ${styles.text}`}>
                 <span className="font-black text-xs uppercase tracking-widest block mb-1 opacity-40">The Author</span>
-                Naveed Khaliq is an AI enthusiast, lifelong learner, and Senior Technical Project Manager with 25+ years of experience helping organizations leverage emerging technologies.
+                Naveed Khaliq is a Senior Technical Program Manager with 25+ years of experience delivering enterprise technology and AI programs.
               </p>
             </div>
           </div>

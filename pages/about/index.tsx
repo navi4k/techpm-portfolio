@@ -55,7 +55,7 @@ const AboutPage: React.FC = () => {
             { top: 'Fortune 100', bot: 'Client Delivery' },
             { top: 'Global', bot: 'Delivery Footprint' },
             { top: 'Agentic AI', bot: 'Delivery Focus' },
-            { top: 'PMP + CSM + RTE', bot: 'Certified' },
+            { top: 'PMP + CSM', bot: 'Certified' },
             { top: 'Multi-Cloud', bot: 'AWS · Azure · GCP' },
             { top: 'AI Governance', bot: 'Execution Playbooks' },
             { top: '2000+', bot: 'Healthcare Facilities' },
@@ -118,7 +118,7 @@ const AboutPage: React.FC = () => {
           {[
             { title: 'PMP', subtitle: 'Project Management Institute' },
             { title: 'CSM', subtitle: 'Scrum Alliance' },
-            { title: 'RTE', subtitle: 'Scaled Agile' },
+            { title: 'AWS', subtitle: 'Solutions Architect' },
             { title: 'Azure', subtitle: 'Administrator Associate' },
             { title: 'AWS', subtitle: 'Solutions Architect Associate' },
             { title: 'Google Cloud', subtitle: 'Platform Engineer' },

@@ -1,13 +1,13 @@
 export const timelineData = [
   {
     id: 'tm1',
-    role: 'Technical Project Manager',
-    company: 'Al Sabaa Al Arabia',
+    role: 'Senior Technical Program Manager',
+    company: 'SAM Controls',
     years: '2025 - Present',
     points: {
-      p1: 'Multi-LLM RAG Foundation',
-      p2: 'IoT Smart Facility Platform',
-      p3: 'Governed AI Content Pipelines',
+      p1: '13-Module Multi-Tenant SaaS ERP',
+      p2: 'Hybrid 5-Engineer / 10-Agent Delivery',
+      p3: 'Spec-Based Delivery Governance',
     },
   },
   {
@@ -34,7 +34,7 @@ export const timelineData = [
   },
   {
     id: 'tm4',
-    role: 'Technical Program Manager',
+    role: 'Director and Program Manager',
     company: 'PointClickCare',
     years: '2020 - 2022',
     points: {

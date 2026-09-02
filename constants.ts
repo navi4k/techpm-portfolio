@@ -7,7 +7,7 @@ export * from './assets.ts';
 export const heroContent = {
   headline: 'Leading AI, Cloud, and Enterprise Delivery.',
   subheadline:
-    'Senior Technical Project Manager delivering high-stakes AI and enterprise systems across banking, healthcare, and retail.',
+    'Senior Technical Program Manager delivering high-stakes AI and enterprise systems across banking, healthcare, and retail.',
   valueStatement:
     'Specialized in Agentic AI delivery, AI governance, cloud transformation, and execution-ready delivery leadership.',
   pills: [
@@ -68,7 +68,7 @@ export const CARDS_DATA: ProjectCard[] = [
   },
   {
     id: '5',
-    title: 'PMP, CSM, and SAFe RTE',
+    title: 'PMP, CSM, and Cloud Certifications',
     subtitle: 'Professional and cloud certifications aligned to enterprise delivery.',
     category: 'Certification',
     imagePlaceholder: siteImages.certifications,
@@ -80,9 +80,9 @@ export const TIMELINE_DATA: TimelineItem[] = [
   {
     id: 'tm1',
     year: '2025 - Present',
-    role: 'Technical Project Manager',
-    company: 'Al Sabaa Al Arabia',
-    description: 'Leading AI platform delivery across IoT smart facility systems and memory-augmented RAG solutions.',
+    role: 'Senior Technical Program Manager',
+    company: 'SAM Controls',
+    description: 'Leading 13-module multi-tenant SaaS ERP delivery and a governed hybrid engineering and AI-agent operating model.',
   },
   {
     id: 'tm2',

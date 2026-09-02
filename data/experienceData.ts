@@ -7,13 +7,13 @@ export interface ExperienceItem {
 
 export const experienceData: ExperienceItem[] = [
   {
-    role: 'Technical Project Manager',
-    company: 'Al Sabaa Al Arabia',
+    role: 'Senior Technical Program Manager',
+    company: 'SAM Controls',
     years: 'Jul 2025 - Present',
     bullets: [
-      'Architected a model-agnostic multi-LLM RAG foundation supporting customer and internal content workstreams.',
-      'Pioneered spec-based development with auditable context systems for AI agent decisions.',
-      'Delivered an AI-enabled IoT smart facility platform with anomaly detection and predictive maintenance.',
+      'Leading delivery of a 13-module multi-tenant SaaS ERP across five tax jurisdictions.',
+      'Cut delivery staffing cost 60% with a hybrid team of 5 engineers and 10 AI agents.',
+      'Unified 11 facility-management domains into one operator experience across 60 QA-verified screens.',
     ],
   },
   {
@@ -41,7 +41,7 @@ export const experienceData: ExperienceItem[] = [
     company: 'PointClickCare',
     years: 'Oct 2020 - Oct 2022',
     bullets: [
-      'Directed AWS-to-Azure migration across 2,000+ facilities with 99.99% uptime and 30% cost reduction.',
+      'Migrated 2,000+ long-term care facilities from AWS to Azure at 99.99% uptime and reduced infrastructure spend 30%.',
       'Managed ETL pipeline redesign processing 1M+ records per day across post-acquisition modernization.',
       'Led HIPAA audit delivery and established repeatable governance routines for audit readiness.',
     ],
@@ -53,7 +53,7 @@ export const experienceData: ExperienceItem[] = [
     bullets: [
       'Led modernization of retail analytics platforms for Fortune 100 retailers including Walmart and Home Depot.',
       'Directed migration of CRM and analytics capabilities to Azure microservices across multi-release programs.',
-      'Built and scaled global engineering teams and centers of excellence for automation, testing, and cloud certification.',
+      'Built and scaled a 150-person global development organization across four countries, with Centers of Excellence for automation, testing, and cloud certification.',
     ],
   },
   {

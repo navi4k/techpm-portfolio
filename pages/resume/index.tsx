@@ -230,10 +230,10 @@ const ResumePage: React.FC = () => {
                   <div className={`rounded-[1.6rem] p-6 ${railClass}`}>
                     <p className={sectionLabelClass}>Positioning</p>
                     <p className={`mt-4 text-base leading-8 ${mutedText}`}>
-                      Senior Technical Project Manager with 25+ years delivering high-stakes AI and enterprise systems across banking, healthcare, and retail. Specialized in Agentic AI delivery and AI Governance, converting regulatory frameworks into auditable, execution-ready implementation playbooks.
+                      {resumeProfile.summary}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {['Agentic AI Delivery', 'AI Governance', 'Cloud Modernization', 'Program Leadership', 'Banking', 'Healthcare'].map((item) => (
+                      {['Agentic AI Delivery', 'AI Governance', 'Spec-Based Development', 'Program Leadership', 'Banking', 'Healthcare'].map((item) => (
                         <span key={item} className={`rounded-full px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] ${pillClass}`}>
                           {item}
                         </span>

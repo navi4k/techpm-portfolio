@@ -28,3 +28,10 @@ dist-ssr
 .claude/
 Documents/
 Data - Images - Slides - Blogs/
+# Secret config files
+**/appsettings.Secrets.json
+**/appsettings.*.Secrets.json
+
+# Secret config files
+**/appsettings.Secrets.json
+**/appsettings.*.Secrets.json

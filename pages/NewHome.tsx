@@ -48,7 +48,7 @@ const credibilityStrip = [
 const executiveProof = [
   'Orchestrated a $25M digital banking transformation across 12 global Scrum teams',
   'Directed AWS-to-Azure migration for 2,000+ healthcare facilities with 99.99% uptime',
-  'Delivered a Memory-Augmented RAG Platform in 3 months vs. a 9-month traditional delivery model',
+  'Cut delivery staffing cost 60% with a hybrid team of 5 engineers and 10 AI agents',
 ];
 
 const operatingThemes = [
@@ -63,8 +63,8 @@ const operatingThemes = [
     icon: BrainCircuit,
   },
   {
-    title: 'AI-Enabled Delivery',
-    body: 'Practical AI workflows, operating models, and execution patterns that move beyond experimentation into real use.',
+    title: 'AI-Native Delivery',
+    body: 'Spec-First workflows, AI governance, and hybrid delivery models that turn AI experimentation into controlled execution.',
     icon: BriefcaseBusiness,
   },
 ];
@@ -89,10 +89,10 @@ const featuredCaseStudies = [
     path: '/case-studies',
   },
   {
-    title: 'Building a 5-Agent Engineering Org Inside Claude Code',
+    title: 'AI-Native SaaS Delivery',
     track: 'Work Track',
-    summary: 'How one PM replaced a six-person engineering team with a structured multi-agent delivery system and shipped a production enterprise SaaS platform.',
-    result: '5-agent delivery system for production enterprise SaaS execution',
+    summary: 'A hybrid delivery model for a 13-module multi-tenant SaaS ERP, combining 5 engineers and 10 AI agents under two-track governance.',
+    result: '60% delivery staffing cost reduction',
     image: siteImages.agents,
     path: '/case-studies',
   },
@@ -187,7 +187,7 @@ const NewHome: React.FC = () => {
               <div className="mb-8 flex flex-wrap items-center gap-3">
                 <span className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-black uppercase tracking-[0.28em] ${subtleBorder}`}>
                   <Waypoints size={14} className={styles.accent} />
-                  Senior Technical Project Manager
+                  Senior Technical Program Manager
                 </span>
               </div>
 
@@ -196,7 +196,7 @@ const NewHome: React.FC = () => {
                   Leading complex transformation across AI, cloud, and enterprise delivery.
                 </h1>
                 <p className={`mt-6 max-w-3xl text-lg leading-8 ${mutedText}`}>
-                  Senior Technical Project Manager with 25+ years spanning banking, healthcare, and retail.
+                   Senior Technical Program Manager with 25+ years spanning banking, healthcare, and retail.
                   Specialized in Agentic AI delivery, AI Governance, and Spec-Based Development, converting complex requirements into auditable, production-ready systems.
                 </p>
               </div>
