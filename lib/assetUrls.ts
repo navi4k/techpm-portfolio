@@ -1,4 +1,4 @@
-const ASSET_CDN_BASE = 'https://assets.effipm.cloud';
+const ASSET_CDN_BASE = 'https://assets.effipmai.com';
 const ASSET_BUCKET_BASE = 'http://46.202.177.237:9000';
 const ASSET_PROXY_BASE = 'https://wsrv.nl/?url=';
 
@@ -6,6 +6,7 @@ function stripKnownPrefixes(input: string): string {
   const trimmed = input.trim();
   const knownPrefixes = [
     `${ASSET_CDN_BASE}/`,
+    'https://assets.effipm.cloud/',
     `${ASSET_BUCKET_BASE}/`,
     `${ASSET_PROXY_BASE}${ASSET_BUCKET_BASE}/`,
   ];
@@ -31,9 +32,7 @@ export function getAssetCandidates(input?: string | null): string[] {
   }
 
   return [
-    `${ASSET_PROXY_BASE}${ASSET_BUCKET_BASE}/${normalized}`,
     `${ASSET_CDN_BASE}/${normalized}`,
-    `${ASSET_BUCKET_BASE}/${normalized}`,
   ];
 }
 

@@ -4,12 +4,12 @@ import { AssetStructure } from './types.ts';
  * ==========================================
  * 📂 ASSET DATABASE & IMAGE CONFIGURATION
  * ==========================================
- * Using wsrv.nl proxy to serve HTTP assets over HTTPS for security compliance.
+ * Public assets are served from the HTTPS asset domain.
  */
 
 export const ASSETS: AssetStructure = {
   hero: {
-    profile: "https://wsrv.nl/?url=http://46.202.177.237:9000/portfolioassets/hero/profile5.png",
+    profile: 'https://assets.effipmai.com/portfolioassets/hero/profile5.png',
     backgroundShapes: ["shape1.png", "shape2.png"], 
   },
   projects: {
